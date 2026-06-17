@@ -240,7 +240,13 @@ const CONFIG = {
 let all = [], activeFilter = 'all', q = '';
 
 function mapUrl(b) {
-  if (b.lat && b.lng) return `https://www.google.com/maps?q=${b.lat},${b.lng}`;
+  // ถ้ามี maps_url ใช้ก่อนเลย (https://maps.app.goo.gl/...)
+  if (b.maps_url && b.maps_url.trim()) return b.maps_url.trim();
+  // fallback: ใช้ชื่อร้าน + พิกัด
+  if (b.lat && b.lng) {
+    const name = encodeURIComponent(b.name || '');
+    return `https://www.google.com/maps/search/${name}/@${b.lat},${b.lng},17z`;
+  }
   return `https://www.google.com/maps/search/${encodeURIComponent((b.name||'')+' '+(b.address||''))}`;
 }
 
@@ -257,18 +263,25 @@ function todayType() {
   return 'weekday';
 }
 
+function normalizeTime(str) {
+  if (!str) return '';
+  // แปลง 10.00 → 10:00, รองรับทั้ง . และ :
+  return str.trim().replace(/(\d{1,2})\.(\d{2})/g, '$1:$2');
+}
+
 function parseTimeRange(str) {
   if (!str) return null;
-  const s = str.trim();
-  if (!s || s === '-' || s === '') return null;
+  const s = normalizeTime(str);
+  if (!s || s === '-') return null;
   return s;
 }
 
 function isOpenNow(timeStr) {
   if (!timeStr) return null;
-  const s = timeStr.trim().toLowerCase();
+  const s = normalizeTime(timeStr).toLowerCase();
   if (s === 'ปิด' || s === 'close' || s === 'closed') return false;
-  const match = s.match(/(\d{1,2}):(\d{2})\s*[–\-]\s*(\d{1,2}):(\d{2})/);
+  // รองรับ – (en dash), - (hyphen), — (em dash), และช่องว่างรอบๆ
+  const match = s.match(/(\d{1,2}):(\d{2})\s*[–\-—]\s*(\d{1,2}):(\d{2})/);
   if (!match) return null;
   const now = new Date();
   const cur = now.getHours() * 60 + now.getMinutes();
