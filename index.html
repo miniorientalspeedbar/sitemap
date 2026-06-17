@@ -9,7 +9,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
 :root {
   --black: #111111;
   --gray-900: #1a1a1a;
@@ -20,13 +19,11 @@
   --gray-100: #f5f5f5;
   --gray-50: #fafafa;
   --white: #ffffff;
-  --accent: #111111;
   --radius-sm: 6px;
   --radius-md: 10px;
   --radius-lg: 14px;
   --radius-full: 999px;
 }
-
 body {
   font-family: 'Noto Sans Thai', sans-serif;
   background: var(--gray-50);
@@ -34,72 +31,44 @@ body {
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
 }
-
-/* ── Header ── */
 header {
-  position: sticky;
-  top: 0;
-  z-index: 50;
+  position: sticky; top: 0; z-index: 50;
   background: var(--white);
   border-bottom: 1px solid var(--gray-200);
 }
 .header-inner {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 0 16px;
-  height: 52px;
-  max-width: 640px;
-  margin: 0 auto;
+  display: flex; align-items: center; gap: 10px;
+  padding: 0 16px; height: 52px;
+  max-width: 640px; margin: 0 auto;
 }
 .logo-mark {
-  width: 28px; height: 28px;
-  background: var(--black);
+  width: 28px; height: 28px; background: var(--black);
   border-radius: var(--radius-sm);
-  display: flex; align-items: center; justify-content: center;
-  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
 }
 .logo-mark svg { width: 15px; height: 15px; fill: white; }
 .header-brand { font-size: 15px; font-weight: 600; color: var(--black); letter-spacing: -0.2px; }
 .header-count {
-  margin-left: auto;
-  font-size: 11px;
-  font-weight: 500;
-  color: var(--gray-500);
-  background: var(--gray-100);
-  padding: 3px 9px;
-  border-radius: var(--radius-full);
-  white-space: nowrap;
+  margin-left: auto; font-size: 11px; font-weight: 500;
+  color: var(--gray-500); background: var(--gray-100);
+  padding: 3px 9px; border-radius: var(--radius-full); white-space: nowrap;
 }
-
-/* ── Search area ── */
 .search-area {
   background: var(--white);
-  padding: 16px 16px 0;
-  max-width: 640px;
-  margin: 0 auto;
+  padding: 12px 16px 0;
+  max-width: 640px; margin: 0 auto;
 }
-.search-wrap {
-  position: relative;
-}
+.search-wrap { position: relative; }
 .search-wrap input {
-  width: 100%;
-  height: 46px;
+  width: 100%; height: 46px;
   padding: 0 40px 0 42px;
-  border: 1.5px solid var(--gray-200);
-  border-radius: var(--radius-full);
-  font-family: inherit;
-  font-size: 15px;
-  color: var(--gray-900);
-  background: var(--gray-50);
-  outline: none;
+  border: 1.5px solid var(--gray-200); border-radius: var(--radius-full);
+  font-family: inherit; font-size: 15px; color: var(--gray-900);
+  background: var(--gray-50); outline: none;
   transition: border-color 0.15s, background 0.15s;
   -webkit-appearance: none;
 }
-.search-wrap input:focus {
-  border-color: var(--black);
-  background: var(--white);
-}
+.search-wrap input:focus { border-color: var(--black); background: var(--white); }
 .search-wrap input::placeholder { color: var(--gray-400); font-size: 14px; }
 .search-ico {
   position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
@@ -114,189 +83,115 @@ header {
   color: white; font-size: 11px; line-height: 1;
 }
 .clear-btn.on { display: flex; }
-
-/* ── Filter pills ── */
 .filter-scroll {
-  background: var(--white);
-  border-bottom: 1px solid var(--gray-200);
-  overflow-x: auto;
-  scrollbar-width: none;
-  -webkit-overflow-scrolling: touch;
+  background: var(--white); border-bottom: 1px solid var(--gray-200);
+  overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
 }
 .filter-scroll::-webkit-scrollbar { display: none; }
 .filter-inner {
-  display: flex;
-  gap: 6px;
+  display: flex; gap: 6px;
   padding: 10px 16px 12px;
-  max-width: 640px;
-  margin: 0 auto;
-  white-space: nowrap;
+  max-width: 640px; margin: 0 auto; white-space: nowrap;
 }
 .pill {
-  flex-shrink: 0;
-  padding: 5px 13px;
-  border-radius: var(--radius-full);
-  border: 1.5px solid var(--gray-200);
-  background: transparent;
-  font-family: inherit;
-  font-size: 13px;
-  color: var(--gray-600, #525252);
-  cursor: pointer;
-  transition: all 0.12s;
+  flex-shrink: 0; padding: 5px 13px;
+  border-radius: var(--radius-full); border: 1.5px solid var(--gray-200);
+  background: transparent; font-family: inherit; font-size: 13px;
+  color: #525252; cursor: pointer; transition: all 0.12s;
   -webkit-tap-highlight-color: transparent;
 }
 .pill:active { opacity: 0.7; }
-.pill.on {
-  background: var(--black);
-  border-color: var(--black);
-  color: var(--white);
-}
-
-/* ── List container ── */
-.main {
-  max-width: 640px;
-  margin: 0 auto;
-  padding: 12px 16px 32px;
-}
-.result-line {
-  font-size: 12px;
-  color: var(--gray-400);
-  margin-bottom: 10px;
-  padding-left: 2px;
-}
+.pill.on { background: var(--black); border-color: var(--black); color: var(--white); }
+.main { max-width: 640px; margin: 0 auto; padding: 12px 16px 32px; }
+.result-line { font-size: 12px; color: var(--gray-400); margin-bottom: 10px; padding-left: 2px; }
 .result-line b { color: var(--gray-700); font-weight: 600; }
-
-/* ── Branch card ── */
 .branch-list { display: flex; flex-direction: column; gap: 1px; }
-
 .b-card {
-  background: var(--white);
-  border-radius: 0;
-  overflow: hidden;
-  text-decoration: none;
-  color: inherit;
-  display: block;
+  background: var(--white); border-radius: 0;
+  overflow: hidden; display: block;
 }
 .b-card:first-child { border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
 .b-card:last-child { border-radius: 0 0 var(--radius-lg) var(--radius-lg); }
 .b-card:only-child { border-radius: var(--radius-lg); }
-.b-card:active { background: var(--gray-50); }
-
 .b-inner {
   padding: 14px 16px;
   border-bottom: 1px solid var(--gray-100);
-  display: flex;
-  gap: 12px;
-  align-items: flex-start;
+  display: flex; gap: 12px; align-items: flex-start;
 }
 .b-card:last-child .b-inner { border-bottom: none; }
-
 .b-pin {
   width: 36px; height: 36px; flex-shrink: 0;
-  background: var(--gray-100);
-  border-radius: var(--radius-md);
-  display: flex; align-items: center; justify-content: center;
-  margin-top: 1px;
+  background: var(--gray-100); border-radius: var(--radius-md);
+  display: flex; align-items: center; justify-content: center; margin-top: 1px;
 }
 .b-pin svg { width: 16px; height: 16px; fill: var(--gray-700); }
-
 .b-body { flex: 1; min-width: 0; }
-
-.b-name {
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--black);
-  line-height: 1.35;
-  margin-bottom: 3px;
-}
-
+.b-name { font-size: 15px; font-weight: 600; color: var(--black); line-height: 1.35; margin-bottom: 3px; }
 .b-region {
-  display: inline-block;
-  font-size: 11px;
-  font-weight: 500;
-  color: var(--gray-500);
-  background: var(--gray-100);
-  border-radius: var(--radius-full);
-  padding: 1px 8px;
-  margin-bottom: 5px;
+  display: inline-block; font-size: 11px; font-weight: 500;
+  color: var(--gray-500); background: var(--gray-100);
+  border-radius: var(--radius-full); padding: 1px 8px; margin-bottom: 6px;
+}
+.b-addr { font-size: 13px; color: var(--gray-500); line-height: 1.5; margin-bottom: 8px; }
+
+/* Hours block */
+.hours-block {
+  background: var(--gray-50); border: 1px solid var(--gray-200);
+  border-radius: var(--radius-md); padding: 2px 0; margin-bottom: 10px;
+}
+.h-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 7px 12px; font-size: 12px;
+  border-bottom: 1px solid var(--gray-100);
+}
+.h-row:last-child { border-bottom: none; }
+.h-row.today {
+  background: #f0fdf4;
+}
+.h-day { color: var(--gray-500); display: flex; align-items: center; gap: 5px; }
+.today-dot {
+  width: 6px; height: 6px; background: #16a34a;
+  border-radius: 50%; display: inline-block; flex-shrink: 0;
+}
+.h-time { color: var(--black); font-weight: 500; }
+.h-closed { color: #dc2626; font-weight: 500; }
+
+.closed-days { font-size: 12px; color: #dc2626; margin-bottom: 8px; }
+.closed-tag {
+  display: inline-block; background: #fee2e2;
+  padding: 1px 8px; border-radius: var(--radius-full); margin-left: 2px;
 }
 
-.b-addr {
-  font-size: 13px;
-  color: var(--gray-500);
-  line-height: 1.5;
-  margin-bottom: 7px;
-}
-
-.b-meta {
-  display: flex; flex-wrap: wrap; gap: 10px;
-  font-size: 12px; color: var(--gray-400);
-  margin-bottom: 8px;
-}
-.b-meta-item { display: flex; align-items: center; gap: 4px; }
-.b-meta-item svg { width: 12px; height: 12px; flex-shrink: 0; }
-
-.b-footer {
-  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
-}
-
+.b-footer { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .maps-btn {
   display: inline-flex; align-items: center; gap: 5px;
-  padding: 7px 14px;
-  background: var(--black);
-  color: white;
-  border-radius: var(--radius-full);
-  font-family: inherit;
-  font-size: 13px;
-  font-weight: 500;
-  text-decoration: none;
-  -webkit-tap-highlight-color: transparent;
-  transition: opacity 0.12s;
+  padding: 7px 14px; background: var(--black); color: white;
+  border-radius: var(--radius-full); font-family: inherit;
+  font-size: 13px; font-weight: 500; text-decoration: none;
+  -webkit-tap-highlight-color: transparent; transition: opacity 0.12s;
 }
 .maps-btn:active { opacity: 0.75; }
 .maps-btn svg { width: 13px; height: 13px; fill: white; }
-
 .s-open  { font-size: 11px; font-weight: 500; color: #16a34a; background: #dcfce7; padding: 3px 8px; border-radius: var(--radius-full); }
 .s-close { font-size: 11px; font-weight: 500; color: #dc2626; background: #fee2e2; padding: 3px 8px; border-radius: var(--radius-full); }
-
-/* ── highlight ── */
 .hl { background: #fef08a; border-radius: 2px; padding: 0 1px; }
-
-/* ── Loading ── */
-.loading {
-  text-align: center; padding: 48px 16px;
-  font-size: 14px; color: var(--gray-400);
-}
+.loading { text-align: center; padding: 48px 16px; font-size: 14px; color: var(--gray-400); }
 .spin {
   width: 24px; height: 24px; border: 2px solid var(--gray-200);
   border-top-color: var(--black); border-radius: 50%;
   animation: sp 0.6s linear infinite; margin: 0 auto 12px;
 }
 @keyframes sp { to { transform: rotate(360deg); } }
-
-/* ── Empty ── */
-.empty {
-  text-align: center; padding: 56px 16px;
-}
-.empty-ico {
-  width: 48px; height: 48px; fill: var(--gray-200);
-  margin: 0 auto 14px; display: block;
-}
+.empty { text-align: center; padding: 56px 16px; }
+.empty-ico { width: 48px; height: 48px; fill: var(--gray-200); margin: 0 auto 14px; display: block; }
 .empty h3 { font-size: 15px; font-weight: 500; color: var(--gray-700); margin-bottom: 5px; }
 .empty p { font-size: 13px; color: var(--gray-400); }
-
-/* ── Error ── */
 .err {
   background: #fff5f5; border: 1px solid #fecaca;
   border-radius: var(--radius-md); padding: 14px 16px;
   font-size: 13px; color: #b91c1c; line-height: 1.6;
 }
-
-/* ── Footer ── */
-footer {
-  text-align: center; padding: 16px;
-  font-size: 11px; color: var(--gray-400);
-}
+footer { text-align: center; padding: 16px; font-size: 11px; color: var(--gray-400); }
 </style>
 </head>
 <body>
@@ -306,7 +201,7 @@ footer {
     <div class="logo-mark">
       <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
     </div>
-    <span class="header-brand" id="brand-name">ค้นหาสาขา</span>
+    <span class="header-brand" id="brand-name">miniorientalspeedbar</span>
     <span class="header-count" id="total-badge">กำลังโหลด...</span>
   </div>
   <div style="max-width:640px;margin:0 auto;">
@@ -333,7 +228,7 @@ footer {
   </div>
 </main>
 
-<footer id="footer-text">© 2026 · Branch Locator</footer>
+<footer id="footer-text">© 2026 · miniorientalspeedbar</footer>
 
 <script>
 const CONFIG = {
@@ -355,26 +250,83 @@ function hl(text, query) {
   return String(text).replace(new RegExp(`(${esc})`,'gi'),'<span class="hl">$1</span>');
 }
 
-function openStatus(b) {
-  if (!b.open_time || !b.close_time) return null;
-  try {
-    const n = new Date(), cur = n.getHours()*60+n.getMinutes();
-    const [oh,om] = b.open_time.split(':').map(Number);
-    const [ch,cm] = b.close_time.split(':').map(Number);
-    return cur >= oh*60+om && cur <= ch*60+cm;
-  } catch { return null; }
+// คืนค่า 0=อาทิตย์ 1=จันทร์ ... 6=เสาร์
+function todayType() {
+  const d = new Date().getDay();
+  if (d === 0 || d === 6) return 'weekend';
+  return 'weekday';
 }
 
-function card(b) {
-  const st = openStatus(b);
-  const stHtml = st===null ? '' : st
+function parseTimeRange(str) {
+  if (!str) return null;
+  const s = str.trim();
+  if (!s || s === '-' || s === '') return null;
+  return s;
+}
+
+function isOpenNow(timeStr) {
+  if (!timeStr) return null;
+  const s = timeStr.trim().toLowerCase();
+  if (s === 'ปิด' || s === 'close' || s === 'closed') return false;
+  const match = s.match(/(\d{1,2}):(\d{2})\s*[–\-]\s*(\d{1,2}):(\d{2})/);
+  if (!match) return null;
+  const now = new Date();
+  const cur = now.getHours() * 60 + now.getMinutes();
+  const open = parseInt(match[1]) * 60 + parseInt(match[2]);
+  const close = parseInt(match[3]) * 60 + parseInt(match[4]);
+  return cur >= open && cur <= close;
+}
+
+function hoursBlock(b) {
+  const wday = parseTimeRange(b.hours_weekday);
+  const wend = parseTimeRange(b.hours_weekend);
+  const holi = parseTimeRange(b.hours_holiday);
+  if (!wday && !wend && !holi) return '';
+
+  const type = todayType();
+  const todayTime = type === 'weekend' ? wend : wday;
+  const open = isOpenNow(todayTime);
+
+  const rows = [];
+  if (wday) {
+    const isToday = (type === 'weekday');
+    const isClosed = wday.trim().toLowerCase() === 'ปิด';
+    rows.push(`<div class="h-row${isToday ? ' today' : ''}">
+      <span class="h-day">${isToday ? '<span class="today-dot"></span>' : ''}วันธรรมดา</span>
+      <span class="${isClosed ? 'h-closed' : 'h-time'}">${wday}</span>
+    </div>`);
+  }
+  if (wend) {
+    const isToday = (type === 'weekend');
+    const isClosed = wend.trim().toLowerCase() === 'ปิด';
+    rows.push(`<div class="h-row${isToday ? ' today' : ''}">
+      <span class="h-day">${isToday ? '<span class="today-dot"></span>' : ''}เสาร์–อาทิตย์</span>
+      <span class="${isClosed ? 'h-closed' : 'h-time'}">${wend}</span>
+    </div>`);
+  }
+  if (holi) {
+    const isClosed = holi.trim().toLowerCase() === 'ปิด';
+    rows.push(`<div class="h-row">
+      <span class="h-day">วันหยุดนักขัตฤกษ์</span>
+      <span class="${isClosed ? 'h-closed' : 'h-time'}">${holi}</span>
+    </div>`);
+  }
+
+  const statusHtml = open === null ? '' : open
     ? `<span class="s-open">เปิดอยู่</span>`
     : `<span class="s-close">ปิดแล้ว</span>`;
 
-  const hours = (b.open_time && b.close_time)
-    ? `<span class="b-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>${b.open_time}–${b.close_time}</span>` : '';
-  const phone = b.phone
-    ? `<span class="b-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.07 12a19.79 19.79 0 0 1-3-8.63 2 2 0 0 1 1.88-2.18h3a2 2 0 0 1 2 1.72c.163.84.43 1.66.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>${b.phone}</span>` : '';
+  return { hoursHtml: `<div class="hours-block">${rows.join('')}</div>`, statusHtml };
+}
+
+function card(b) {
+  const hours = hoursBlock(b);
+  const hoursHtml = hours ? hours.hoursHtml : '';
+  const statusHtml = hours ? hours.statusHtml : '';
+
+  const closedDays = b.closed_days
+    ? `<div class="closed-days">ปิดทำการ: ${b.closed_days.split(',').map(d=>`<span class="closed-tag">${d.trim()}</span>`).join(' ')}</div>`
+    : '';
 
   return `<div class="b-card">
   <div class="b-inner">
@@ -383,13 +335,14 @@ function card(b) {
       <div class="b-name">${hl(b.name, q)}</div>
       ${b.region ? `<span class="b-region">${hl(b.region, q)}</span>` : ''}
       ${b.address ? `<div class="b-addr">${hl(b.address, q)}</div>` : ''}
-      ${(hours||phone) ? `<div class="b-meta">${hours}${phone}</div>` : ''}
+      ${closedDays}
+      ${hoursHtml}
       <div class="b-footer">
         <a class="maps-btn" href="${mapUrl(b)}" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
           เปิด Google Maps
         </a>
-        ${stHtml}
+        ${statusHtml}
       </div>
     </div>
   </div>
@@ -424,8 +377,7 @@ function render() {
   if (!list.length) {
     wrap.innerHTML = `<div class="empty">
       <svg class="empty-ico" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-      <h3>ไม่พบสาขาที่ค้นหา</h3>
-      <p>ลองค้นหาด้วยคำอื่น</p>
+      <h3>ไม่พบสาขาที่ค้นหา</h3><p>ลองค้นหาด้วยคำอื่น</p>
     </div>`;
     return;
   }
@@ -439,16 +391,16 @@ function buildFilters() {
   const inner = document.getElementById('filter-inner');
   bar.style.display = '';
   [{ label:'ทั้งหมด', val:'all' }, ...regions.map(r=>({ label:r, val:r }))].forEach(({ label, val }) => {
-    const b = document.createElement('button');
-    b.className = 'pill' + (val==='all' ? ' on' : '');
-    b.textContent = label;
-    b.addEventListener('click', () => {
+    const btn = document.createElement('button');
+    btn.className = 'pill' + (val==='all' ? ' on' : '');
+    btn.textContent = label;
+    btn.addEventListener('click', () => {
       document.querySelectorAll('.pill').forEach(p=>p.classList.remove('on'));
-      b.classList.add('on');
+      btn.classList.add('on');
       activeFilter = val;
       render();
     });
-    inner.appendChild(b);
+    inner.appendChild(btn);
   });
 }
 
